@@ -1,444 +1,262 @@
-DEFAULT_CONFIGURATION
-    FILE_USER
-        root
-    FILE_GROUP
-        root
-    FILE_MODE
-        0644
-    DIRECTORY_USER
-        root
-    DIRECTORY_GROUP
-        root
-    DIRECTORY_MODE
-        0755
-    CAPABILITIES
-    ACL
-    SELINUX
-        LABEL
-            policy
+DEFAULTCONFIGURATION
+    fileUser:       root
+    fileGroup:      root
+    fileMode:       0644
+    directoryUser:  root
+    directoryGroup: root
+    directoryMode:  0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
 DESCRIPTORS
-    ENTRY
-        TARGET
-            /usr/bin/nss-config
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/bin/nss-config
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libcrmf.a
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libcrmf.a
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libfreebl3.chk
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libfreebl3.chk
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libfreebl3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libfreebl3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libfreeblpriv3.chk
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libfreeblpriv3.chk
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libfreeblpriv3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libfreeblpriv3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libnss3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libnss3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libnssckbi-testlib.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libnssckbi-testlib.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libnssdbm3.chk
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libnssdbm3.chk
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libnssdbm3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libnssdbm3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libnsssysinit.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libnsssysinit.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libnssutil3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libnssutil3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libsmime3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libsmime3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libsoftokn3.chk
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libsoftokn3.chk
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libsoftokn3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libsoftokn3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/libssl3.so
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/libssl3.so
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/pkgconfig/nss.pc
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0644
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/pkgconfig/nss.pc
+    type:         file
+    user:         root
+    group:        root
+    mode:         0644
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /bin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/init.d/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/init.d/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/local.d/*.start
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/local.d/*.start
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/local.d/*.stop
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/local.d/*.stop
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /sbin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/bin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/libexec/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/libexec/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/sbin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
