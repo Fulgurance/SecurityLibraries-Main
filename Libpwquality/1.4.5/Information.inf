@@ -11,6 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/libpwquality/libpwquality
 DEPENDENCIES
+        @ProgrammingLanguages-Main:Python>=3.12.0 ~ <3.13.0
         @SecurityLibraries-Main:Cracklib>=2.9.11
         @ProgrammingTools-Main:Setuptools>=75.0.0(Python-3.12)
 KERNELDEPENDENCIES

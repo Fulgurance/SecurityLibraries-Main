@@ -6,7 +6,7 @@ class Target < ISM::Software
         configureSource(arguments:  "--prefix=/usr                      \
                                     --disable-static                    \
                                     --with-securedir=/usr/lib/security  \
-                                    --with-python-binary=python3.12     \
+                                    --with-python-binary=/usr/bin/python3     \
                                     #{option("Linux-Pam") ? "--enable-pam" : "--disable-pam"} ",
                         path:       buildDirectoryPath)
     end
