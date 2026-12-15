@@ -23,14 +23,12 @@ OPTIONS
 
     name: Libunistring
     description: Enable libunistring support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libunistring>=1.1.0
     kernelDependencies:
 
     name: Libtasn1
     description: Enable libtasn1 support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libtasn1>=4.19.0
     kernelDependencies:
@@ -44,32 +42,28 @@ OPTIONS
 
     name: Brotli
     description: Enable brotli support
-    active: false
     dependencies:
         @BaseLibraries-Main:Brotli>=1.0.9
     kernelDependencies:
 
     name: Libidn
     description: Enable libidn support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libidn>=1.41.0
     kernelDependencies:
 
     name: Libidn2
     description: Enable libidn2 support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libidn2>=2.3.4
     kernelDependencies:
 
     name: Libseccomp
     description: Enable libseccomp support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libseccomp>=2.5.4
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

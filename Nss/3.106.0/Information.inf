@@ -23,11 +23,10 @@ OPTIONS
 
     name: Sqlite
     description: Enable sqlite support
-    active: false
     dependencies:
         @DatabaseLibraries-Main:Sqlite>=3.42.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

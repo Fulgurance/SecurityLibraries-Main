@@ -19,12 +19,11 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Swig
     description: Enable swig support
-    active: false
     dependencies:
         @Utilities-Main:Swig>=4.0.2
         @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
