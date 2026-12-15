@@ -1,0 +1,16 @@
+ID
+    Standalone
+DATE
+    2020-08-22
+TITLE
+    Adds auto-generated nss.pc and nss-config script, and
+DESCRIPTION
+    Adds auto-generated nss.pc and nss-config script, and
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    4298975e2fdeef790bbb4746b60d6ca99b97aac8a5042543e475b8fb46f550fa77a093f63efc5dfc7f09f5a216d55f6c72e40bdbb1383df8b0da0641626695c9
+ORDER
+    10
+STRIPLEVEL
+    1
