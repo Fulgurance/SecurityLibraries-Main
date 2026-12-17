@@ -13,8 +13,7 @@ class Target < ISM::Software
         configureSource(arguments:      "--prefix=/usr      \
                                         --disable-static    \
                                         --with-default-dict=/usr/lib/cracklib/pw_dict",
-                        path:           buildDirectoryPath,
-                        environment:    {"PYTHON" => "python3"})
+                        path:           buildDirectoryPath)
     end
 
     def build
