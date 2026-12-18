@@ -17,61 +17,61 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/pkgconfig")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/include/nss")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/include/nss")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
 
         Dir["#{workDirectoryPathNoChroot}/dist/Linux*/lib/*.so"].each do |path|
-            filepath = Ism.settings.rootPath != "/" ? path.sub(Ism.settings.rootPath,"") : path
+            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/#{filename}"
+            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/#{filename}"
 
             copyFile(   filepath,
                         destination)
         end
 
         Dir["#{workDirectoryPathNoChroot}/dist/Linux*/lib/*.chk"].each do |path|
-            filepath = Ism.settings.rootPath != "/" ? path.sub(Ism.settings.rootPath,"") : path
+            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/#{filename}"
+            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/#{filename}"
 
             copyFile(   filepath,
                         destination)
         end
 
         copyFile(   "#{workDirectoryPath}/dist/Linux*/lib/libcrmf.a",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/")
 
         Dir["#{workDirectoryPathNoChroot}/dist/public/nss/*"].each do |path|
-            filepath = Ism.settings.rootPath != "/" ? path.sub(Ism.settings.rootPath,"") : path
+            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/include/nss/#{filename}"
+            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/nss/#{filename}"
 
             copyFile(   filepath,
                         destination)
         end
 
         Dir["#{workDirectoryPathNoChroot}/dist/private/nss/*"].each do |path|
-            filepath = Ism.settings.rootPath != "/" ? path.sub(Ism.settings.rootPath,"") : path
+            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/include/nss/#{filename}"
+            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/nss/#{filename}"
 
             copyFile(   filepath,
                         destination)
         end
 
         copyFile(   "#{workDirectoryPath}/dist/Linux*/bin/{certutil,pk12util}",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
 
         copyFile(   "#{buildDirectoryPath}/config/nss-config",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/nss-config")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/nss-config")
 
         copyFile(   "#{buildDirectoryPath}/config/nss.pc",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/pkgconfig/nss.pc")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig/nss.pc")
 
         if option("P11-Kit")
             makeLink(   target: "./pkcs11/p11-kit-trust.so",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/libnssckbi.so",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/libnssckbi.so",
                         type:   :symbolicLinkByOverwrite)
         end
     end

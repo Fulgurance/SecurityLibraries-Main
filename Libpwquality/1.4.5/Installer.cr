@@ -20,10 +20,10 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
 
         systemPasswordData = <<-CODE
         password  required    pam_pwquality.so   authtok_type=UNIX retry=1 difok=1 \
@@ -36,7 +36,7 @@ class Target < ISM::Software
                                                  dictpath=/usr/lib/cracklib/pw_dict
         password  required    pam_unix.so        yescrypt shadow try_first_pass
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/system-password",systemPasswordData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-password",systemPasswordData)
     end
 
 end

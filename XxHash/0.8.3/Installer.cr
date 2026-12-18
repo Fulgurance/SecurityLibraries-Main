@@ -11,7 +11,7 @@ class Target < ISM::Software
         super
 
         makeSource( arguments:  "PREFIX=/usr    \
-                                DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+                                DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 
