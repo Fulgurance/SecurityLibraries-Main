@@ -12,14 +12,8 @@ WEBSITE
     https://www.gnupg.org/software/libksba/index.html
 DEPENDENCIES
         @SecurityLibraries-Main:Libgpg-Error>=1.47.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Valgrind
     description: Enable valgrind support
     dependencies:
         @Utilities-Main:Valgrind>=3.21.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

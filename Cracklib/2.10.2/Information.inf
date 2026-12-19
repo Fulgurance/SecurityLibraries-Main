@@ -16,8 +16,3 @@ DEPENDENCIES
         @ProgrammingTools-Main:Automake>=1.17.0
         @Utilities-Main:Gettext>=0.22.5
         @BaseLibraries-Main:Libtool>=2.5.3
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

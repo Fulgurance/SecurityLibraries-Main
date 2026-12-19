@@ -15,15 +15,9 @@ DEPENDENCIES
         @BaseLibraries-Main:Glib>=2.68.4
         @SecurityLibraries-Main:Gpgme>=1.16.0
         @SecurityLibraries-Main:Nss>=3.69.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Swig
     description: Enable swig support
     dependencies:
         @Utilities-Main:Swig>=4.0.2
         @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
