@@ -11,10 +11,10 @@ DESCRIPTION
 WEBSITE
     https://pagure.io/volume_key
 DEPENDENCIES
-        @SecuritySoftwares-Main:Cryptsetup>=2.3.6
-        @BaseLibraries-Main:Glib>=2.68.4
-        @SecurityLibraries-Main:Gpgme>=1.16.0
-        @SecurityLibraries-Main:Nss>=3.69.0
+    @SecuritySoftwares-Main:Cryptsetup>=2.3.6
+    @BaseLibraries-Main:Glib>=2.68.4
+    @SecurityLibraries-Main:Gpgme>=1.16.0
+    @SecurityLibraries-Main:Nss>=3.69.0
 OPTIONS
     name: Swig
     description: Enable swig support

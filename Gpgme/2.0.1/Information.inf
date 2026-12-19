@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://www.gnupg.org/software/gpgme/index.html
 DEPENDENCIES
-        @SecurityLibraries-Main:Libassuan>=2.5.6
+    @SecurityLibraries-Main:Libassuan>=2.5.6

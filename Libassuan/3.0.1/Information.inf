@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://www.gnupg.org/software/libassuan/index.html
 DEPENDENCIES
-        @SecurityLibraries-Main:Libgpg-Error>=1.47.0
+    @SecurityLibraries-Main:Libgpg-Error>=1.47.0

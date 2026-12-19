@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://gnutls.org/
 DEPENDENCIES
-        @SecurityLibraries-Main:Nettle>=3.9.1
+    @SecurityLibraries-Main:Nettle>=3.9.1
 OPTIONS
     name: Make-Ca
     description: Enable make-ca support

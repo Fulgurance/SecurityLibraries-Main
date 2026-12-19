@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://www.gnupg.org/related_software/libgcrypt/
 DEPENDENCIES
-        @SecurityLibraries-Main:Libgpg-Error>=1.47.0
+    @SecurityLibraries-Main:Libgpg-Error>=1.47.0

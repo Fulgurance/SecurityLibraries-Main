@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://firefox-source-docs.mozilla.org/security/nss/releases/index.html#mozilla-projects-nss-releases
 DEPENDENCIES
-        @BaseLibraries-Main:Nspr>=4.35.0
+    @BaseLibraries-Main:Nspr>=4.35.0
 OPTIONS
     name: P11-Kit
     description: Enable p11-kit support
