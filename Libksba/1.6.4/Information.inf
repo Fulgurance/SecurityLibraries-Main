@@ -1,5 +1,3 @@
-PORT
-    SecurityLibraries-Main
 NAME
     Libksba
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Library to make the tasks of working with X.509 certificates, CMS data and related objects more easy
+    Reads and creates X.509 certificates and related message structures for GnuPG.
 WEBSITE
     https://www.gnupg.org/software/libksba/index.html
 DEPENDENCIES

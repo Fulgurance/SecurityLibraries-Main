@@ -1,5 +1,3 @@
-PORT
-    SecurityLibraries-Main
 NAME
     Nss
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Set of libraries designed to support cross-platform development of security-enabled client and server applications
+    Manages certificates and secure network connections for Mozilla-based applications.
 WEBSITE
     https://firefox-source-docs.mozilla.org/security/nss/releases/index.html#mozilla-projects-nss-releases
 DEPENDENCIES

@@ -1,5 +1,3 @@
-PORT
-    SecurityLibraries-Main
 NAME
     Libmd
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    BSD Mesage Digest functions
+    Calculates message digests using interfaces compatible with traditional BSD systems.
 WEBSITE
     https://gitlab.freedesktop.org/libbsd/libmd
 DEPENDENCIES
