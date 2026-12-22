@@ -3,75 +3,75 @@ class Target < ISM::Software
    def build
         super
 
-        makeSource(arguments:   "BUILD_OPT=1                                            \
+        runMakeCommand(arguments:   "BUILD_OPT=1                                            \
                                 NSPR_INCLUDE_DIR=/usr/include/nspr                      \
                                 USE_SYSTEM_ZLIB=1                                       \
                                 ZLIB_LIBS=-lz                                           \
                                 NSS_ENABLE_WERROR=0                                     \
-                                USE_64=#{architecture("x86_64") ? "1" : "0"}            \
-                                NSS_USE_SYSTEM_SQLITE=#{option("Sqlite") ? "1" : "0"}   \
+                                USE_64=#{architecture(architecture: "x86_64") ? "1" : "0"}            \
+                                NSS_USE_SYSTEM_SQLITE=#{option(name: "Sqlite") ? "1" : "0"}   \
                                 NSS_DISABLE_GTESTS=1",
-                path:           buildDirectoryPath)
+                path:           buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/include/nss")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
+        createDirectory(path: "#{stagedPath}/usr/lib/pkgconfig")
+        createDirectory(path: "#{stagedPath}/usr/include/nss")
+        createDirectory(path: "#{stagedPath}/usr/bin")
 
-        Dir["#{workDirectoryPathNoChroot}/dist/Linux*/lib/*.so"].each do |path|
+        dirMatch(path: "dist", pattern: "Linux*/lib/*.so", type: :work).each do |path|
             filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/#{filename}"
+            destination = "#{stagedPath}usr/lib/#{filename}"
 
-            copyFile(   filepath,
-                        destination)
+            copyFile(   path: filepath,
+                        targetPath: destination)
         end
 
-        Dir["#{workDirectoryPathNoChroot}/dist/Linux*/lib/*.chk"].each do |path|
+        dirMatch(path: "dist", pattern: "Linux*/lib/*.chk", type: :work).each do |path|
             filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/#{filename}"
+            destination = "#{stagedPath}usr/lib/#{filename}"
 
-            copyFile(   filepath,
-                        destination)
+            copyFile(   path: filepath,
+                        targetPath: destination)
         end
 
-        copyFile(   "#{workDirectoryPath}/dist/Linux*/lib/libcrmf.a",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/")
+        copyFile(   path: "#{workPath}/dist/Linux*/lib/libcrmf.a",
+                    targetPath: "#{stagedPath}usr/lib/")
 
-        Dir["#{workDirectoryPathNoChroot}/dist/public/nss/*"].each do |path|
+        dirMatch(path: "dist", pattern: "public/nss/*", type: :work).each do |path|
             filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/nss/#{filename}"
+            destination = "#{stagedPath}usr/include/nss/#{filename}"
 
-            copyFile(   filepath,
-                        destination)
+            copyFile(   path: filepath,
+                        targetPath: destination)
         end
 
-        Dir["#{workDirectoryPathNoChroot}/dist/private/nss/*"].each do |path|
+        dirMatch(path: "dist", pattern: "private/nss/*", type: :work).each do |path|
             filepath = rootPath != "/" ? path.sub(rootPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
-            destination = "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/nss/#{filename}"
+            destination = "#{stagedPath}usr/include/nss/#{filename}"
 
-            copyFile(   filepath,
-                        destination)
+            copyFile(   path: filepath,
+                        targetPath: destination)
         end
 
-        copyFile(   "#{workDirectoryPath}/dist/Linux*/bin/{certutil,pk12util}",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
+        copyFile(   path: "#{workPath}/dist/Linux*/bin/{certutil,pk12util}",
+                    targetPath: "#{stagedPath}usr/bin/")
 
-        copyFile(   "#{buildDirectoryPath}/config/nss-config",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/nss-config")
+        copyFile(   path: "#{buildPath}/config/nss-config",
+                    targetPath: "#{stagedPath}usr/bin/nss-config")
 
-        copyFile(   "#{buildDirectoryPath}/config/nss.pc",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig/nss.pc")
+        copyFile(   path: "#{buildPath}/config/nss.pc",
+                    targetPath: "#{stagedPath}/usr/lib/pkgconfig/nss.pc")
 
-        if option("P11-Kit")
-            makeLink(   target: "./pkcs11/p11-kit-trust.so",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/libnssckbi.so",
+        if option(name: "P11-Kit")
+            createSymlink(   target: "./pkcs11/p11-kit-trust.so",
+                        path:   "#{stagedPath}usr/lib/libnssckbi.so",
                         type:   :symbolicLinkByOverwrite)
         end
     end

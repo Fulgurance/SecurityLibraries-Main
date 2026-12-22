@@ -4,29 +4,29 @@ class Target < ISM::Software
         super
 
         runAutoreconfCommand(   arguments:  "-fiv",
-                                path:       buildDirectoryPath)
+                                path:       buildPath)
     end
 
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr      \
+        runConfigureCommand(arguments:  "--prefix=/usr      \
                                     --without-python    \
-                                    #{option("Swig") ? "--with-python3" : "--without-python3"}",
-                        path:       buildDirectoryPath)
+                                    #{option(name: "Swig") ? "--with-python3" : "--without-python3"}",
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

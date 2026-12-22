@@ -3,27 +3,27 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                      \
+        runConfigureCommand(arguments:  "--prefix=/usr                      \
                                     --disable-static                    \
                                     --with-securedir=/usr/lib/security  \
-                                    --with-python-binary=\"${PYTHON}\"     \
-                                    #{option("Linux-Pam") ? "--enable-pam" : "--disable-pam"} ",
-                        path:       buildDirectoryPath)
+                                    --with-python-binary=\"#{get(variable: "PYTHON")}\"     \
+                                    #{option(name: "Linux-Pam") ? "--enable-pam" : "--disable-pam"} ",
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        createDirectory(path: "#{stagedPath}etc/pam.d")
 
         systemPasswordData = <<-CODE
         password  required    pam_pwquality.so   authtok_type=UNIX retry=1 difok=1 \
@@ -36,7 +36,7 @@ class Target < ISM::Software
                                                  dictpath=/usr/lib/cracklib/pw_dict
         password  required    pam_unix.so        yescrypt shadow try_first_pass
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-password",systemPasswordData)
+        writeFile(path: "#{stagedPath}etc/pam.d/system-password",data: systemPasswordData)
     end
 
 end
