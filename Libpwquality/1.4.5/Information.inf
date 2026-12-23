@@ -20,3 +20,13 @@ OPTIONS
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 ALLOWCODEPENDENCIES
     @SecuritySoftwares-Main:Linux-Pam
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-static --with-securedir=/usr/lib/security --with-python-binary="${python}" {{--enable-pam|--disable-pam}}
+    phases: Configure

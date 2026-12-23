@@ -10,10 +10,11 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr      \
-                                    --without-python    \
-                                    #{option(name: "Swig") ? "--with-python3" : "--without-python3"}",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr      \
+                                 --without-python    \
+                                 #{option(name: "Swig") ? "--with-python3" : "--without-python3"}",
+                     path: buildPath)
     end
 
     def build

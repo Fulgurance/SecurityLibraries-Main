@@ -3,8 +3,9 @@ class Target < ISM::Software
     def configure
         super
 
-        runPythonCommand(   arguments:  "configure.py --prefix=/usr",
-                            path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr",
+                     path: buildPath)
     end
 
     def build

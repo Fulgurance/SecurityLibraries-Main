@@ -52,3 +52,13 @@ OPTIONS
     description: Enable libseccomp support
     dependencies:
         @BaseLibraries-Main:Libseccomp>=2.5.4
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --docdir=/usr/share/doc/${versionName} {{|--with-included-unistring}} --with-default-trust-store-pkcs11="pkcs11:"
+    phases: Configure

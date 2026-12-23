@@ -10,3 +10,13 @@ WEBSITE
     https://www.gnupg.org/related_software/libgcrypt/
 DEPENDENCIES
     @SecurityLibraries-Main:Libgpg-Error>=1.47.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

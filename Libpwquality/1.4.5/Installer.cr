@@ -3,12 +3,13 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                      \
-                                    --disable-static                    \
-                                    --with-securedir=/usr/lib/security  \
-                                    --with-python-binary=\"#{get(variable: "PYTHON")}\"     \
-                                    #{option(name: "Linux-Pam") ? "--enable-pam" : "--disable-pam"} ",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                      \
+                                 --disable-static                    \
+                                 --with-securedir=/usr/lib/security  \
+                                 --with-python-binary=\"#{get(variable: "PYTHON")}\"     \
+                                 #{option(name: "Linux-Pam") ? "--enable-pam" : "--disable-pam"} ",
+                     path: buildPath)
     end
 
     def build

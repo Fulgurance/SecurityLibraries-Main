@@ -10,10 +10,11 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:      "--prefix=/usr      \
-                                        --disable-static    \
-                                        --with-default-dict=/usr/lib/cracklib/pw_dict",
-                        path:           buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr      \
+                                 --disable-static    \
+                                 --with-default-dict=/usr/lib/cracklib/pw_dict",
+                     path: buildPath)
     end
 
     def build

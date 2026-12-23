@@ -14,3 +14,13 @@ DEPENDENCIES
     @ProgrammingTools-Main:Automake>=1.17.0
     @Utilities-Main:Gettext>=0.22.5
     @BaseLibraries-Main:Libtool>=2.5.3
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-static --with-default-dict=/usr/lib/cracklib/pw_dict
+    phases: Configure

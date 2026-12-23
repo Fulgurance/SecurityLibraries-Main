@@ -10,3 +10,13 @@ WEBSITE
     https://www.gnupg.org/software/gpgme/index.html
 DEPENDENCIES
     @SecurityLibraries-Main:Libassuan>=2.5.6
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-gpg-test
+    phases: Configure

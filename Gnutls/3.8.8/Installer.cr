@@ -3,11 +3,12 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                                                  \
-                                    --docdir=/usr/share/doc/#{versionName}                          \
-                                    #{option(name: "Libunistring") ? "" : "--with-included-unistring"}    \
-                                    --with-default-trust-store-pkcs11=\"pkcs11:\"",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                                                  \
+                                 --docdir=/usr/share/doc/#{versionName}                          \
+                                 #{option(name: "Libunistring") ? "" : "--with-included-unistring"}    \
+                                 --with-default-trust-store-pkcs11=\"pkcs11:\"",
+                     path: buildPath)
     end
 
     def build
