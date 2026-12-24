@@ -1,13 +1,13 @@
 NAME
-    Libgpg-Error
+    Nettle
 VERSION
-    1.50.0
+    3.10
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Defines common error codes and diagnostic messages for GnuPG libraries and tools.
+    Supplies low-level cryptographic routines for applications and protocol libraries.
 WEBSITE
-    https://www.gnupg.org/software/libgpg-error/index.html
+    https://www.lysator.liu.se/~nisse/nettle/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 ALLOWEDLOCALTOOLS
@@ -18,5 +18,5 @@ ALLOWEDLOCALTOOLS
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr
+    sequence: --prefix=/usr --disable-static
     phases: Configure

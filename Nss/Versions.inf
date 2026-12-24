@@ -1,0 +1,10 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: Main
+    releases:
+        3.69.0
+        3.92.0
+        3.104.0
+        3.106.0
+        3.117.0
