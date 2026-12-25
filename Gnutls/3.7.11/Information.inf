@@ -46,7 +46,7 @@ OPTIONS
     name: Libidn2
     description: Enable libidn2 support
     dependencies:
-        @BaseLibraries-Main:Libidn2>=2.3.4
+        @NetworkingLibraries-Main:Libidn2>=2.3.4
 
     name: Libseccomp
     description: Enable libseccomp support
