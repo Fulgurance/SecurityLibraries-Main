@@ -22,7 +22,7 @@ class Target < ISM::Software
         createDirectory(path: "#{stagedPath}/usr/bin")
 
         dirMatch(path: "dist", pattern: "Linux*/lib/*.so", type: :work).each do |path|
-            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
+            filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/lib/#{filename}"
 
@@ -31,7 +31,7 @@ class Target < ISM::Software
         end
 
         dirMatch(path: "dist", pattern: "Linux*/lib/*.chk", type: :work).each do |path|
-            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
+            filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/lib/#{filename}"
 
@@ -39,11 +39,11 @@ class Target < ISM::Software
                         targetPath: destination)
         end
 
-        copyFile(   path: "#{workPath}/dist/Linux*/lib/libcrmf.a",
+        copyFile(   path: "#{workspacePath}/dist/Linux*/lib/libcrmf.a",
                     targetPath: "#{stagedPath}usr/lib/")
 
         dirMatch(path: "dist", pattern: "public/nss/*", type: :work).each do |path|
-            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
+            filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/include/nss/#{filename}"
 
@@ -52,7 +52,7 @@ class Target < ISM::Software
         end
 
         dirMatch(path: "dist", pattern: "private/nss/*", type: :work).each do |path|
-            filepath = rootPath != "/" ? path.sub(rootPath,"") : path
+            filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/include/nss/#{filename}"
 
@@ -60,7 +60,7 @@ class Target < ISM::Software
                         targetPath: destination)
         end
 
-        copyFile(   path: "#{workPath}/dist/Linux*/bin/{certutil,pk12util}",
+        copyFile(   path: "#{workspacePath}/dist/Linux*/bin/{certutil,pk12util}",
                     targetPath: "#{stagedPath}usr/bin/")
 
         copyFile(   path: "#{buildPath}/config/nss-config",
