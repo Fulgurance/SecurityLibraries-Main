@@ -12,10 +12,15 @@ DEPENDENCIES
     @SecurityLibraries-Main:Libgpg-Error>=1.47
 BUILDDEPENDENCIES
     @SecurityLibraries-Main:Libgpg-Error>=1.47
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure

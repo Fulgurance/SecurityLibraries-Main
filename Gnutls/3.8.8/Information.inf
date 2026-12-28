@@ -12,10 +12,15 @@ DEPENDENCIES
     @SecurityLibraries-Main:Nettle>=3.9.1
 BUILDDEPENDENCIES
     @SecurityLibraries-Main:Nettle>=3.9.1
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Make-Ca
