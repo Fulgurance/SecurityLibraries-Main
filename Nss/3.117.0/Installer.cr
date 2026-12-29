@@ -11,7 +11,7 @@ class Target < ISM::Software
                                 USE_64=#{architecture(architecture: "x86_64") ? "1" : "0"}            \
                                 NSS_USE_SYSTEM_SQLITE=#{option(name: "Sqlite") ? "1" : "0"}   \
                                 NSS_DISABLE_GTESTS=1",
-                path:           buildPath)
+                path:           inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -21,7 +21,7 @@ class Target < ISM::Software
         createDirectory(path: "#{stagedPath}/usr/include/nss")
         createDirectory(path: "#{stagedPath}/usr/bin")
 
-        dirMatch(path: "dist", pattern: "Linux*/lib/*.so", type: :work).each do |path|
+        dirMatch(path: "InSource/dist", pattern: "Linux*/lib/*.so", type: :work).each do |path|
             filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/lib/#{filename}"
@@ -30,7 +30,7 @@ class Target < ISM::Software
                         targetPath: destination)
         end
 
-        dirMatch(path: "dist", pattern: "Linux*/lib/*.chk", type: :work).each do |path|
+        dirMatch(path: "InSource/dist", pattern: "Linux*/lib/*.chk", type: :work).each do |path|
             filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/lib/#{filename}"
@@ -39,10 +39,10 @@ class Target < ISM::Software
                         targetPath: destination)
         end
 
-        copyFile(   path: "#{workspacePath}/dist/Linux*/lib/libcrmf.a",
+        copyFile(   path: "#{workspacePath}/InSource/dist/Linux*/lib/libcrmf.a",
                     targetPath: "#{stagedPath}usr/lib/")
 
-        dirMatch(path: "dist", pattern: "public/nss/*", type: :work).each do |path|
+        dirMatch(path: "InSource/dist", pattern: "public/nss/*", type: :work).each do |path|
             filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/include/nss/#{filename}"
@@ -51,7 +51,7 @@ class Target < ISM::Software
                         targetPath: destination)
         end
 
-        dirMatch(path: "dist", pattern: "private/nss/*", type: :work).each do |path|
+        dirMatch(path: "InSource/dist", pattern: "private/nss/*", type: :work).each do |path|
             filepath = targetPath != "/" ? path.sub(targetPath,"") : path
             filename = filepath.lchop(filepath[0..filepath.rindex("/")])
             destination = "#{stagedPath}usr/include/nss/#{filename}"
@@ -60,13 +60,13 @@ class Target < ISM::Software
                         targetPath: destination)
         end
 
-        copyFile(   path: "#{workspacePath}/dist/Linux*/bin/{certutil,pk12util}",
+        copyFile(   path: "#{workspacePath}/InSource/dist/Linux*/bin/{certutil,pk12util}",
                     targetPath: "#{stagedPath}usr/bin/")
 
-        copyFile(   path: "#{buildPath}/config/nss-config",
+        copyFile(   path: "#{inSourceBuildPath}/config/nss-config",
                     targetPath: "#{stagedPath}usr/bin/nss-config")
 
-        copyFile(   path: "#{buildPath}/config/nss.pc",
+        copyFile(   path: "#{inSourceBuildPath}/config/nss.pc",
                     targetPath: "#{stagedPath}/usr/lib/pkgconfig/nss.pc")
 
         if option(name: "P11-Kit")

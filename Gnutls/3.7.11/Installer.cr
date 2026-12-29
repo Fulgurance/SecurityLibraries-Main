@@ -8,20 +8,20 @@ class Target < ISM::Software
                                  --docdir=/usr/share/doc/#{versionName}                          \
                                  #{option(name: "Libunistring") ? "" : "--with-included-unistring"}    \
                                  --with-default-trust-store-pkcs11=\"pkcs11:\"",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

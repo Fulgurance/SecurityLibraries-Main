@@ -1,10 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        super
-    end
-
     def configure
         super
 
@@ -14,7 +9,7 @@ class Target < ISM::Software
                                     -DLIBDIR=/usr/lib                                           \
                                     -DSYSCONFDIR=/etc                                           \
                                     -DLOCALSTATEDIR=/var                                        \
-                                    ..",
+                                    #{sourcePath}",
                         path:       buildPath)
     end
 

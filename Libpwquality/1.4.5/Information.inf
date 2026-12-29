@@ -10,25 +10,16 @@ WEBSITE
     https://github.com/libpwquality/libpwquality
 DEPENDENCIES
     @ProgrammingLanguages-Main:Python[3.12]>=3.12.0
-
     @SecurityLibraries-Main:Cracklib>=2.9.11
-
     @ProgrammingTools-Main:Setuptools>=75.0.0(Python-3.12)
 BUILDDEPENDENCIES
     @ProgrammingLanguages-Main:Python[3.12]>=3.12.0
-
     @SecurityLibraries-Main:Cracklib>=2.9.11
-
     @ProgrammingTools-Main:Setuptools>=75.0.0(Python-3.12)
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Linux-Pam
