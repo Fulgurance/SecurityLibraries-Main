@@ -44,3 +44,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --without-python {{--with-python3|--without-python3}}
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
