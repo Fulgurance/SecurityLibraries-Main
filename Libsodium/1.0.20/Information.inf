@@ -29,3 +29,5 @@ ALLOWEDARGUMENTS
     phases: Configure
 BUILDREQUIREMENTS
     allowedLinkers: Bfd, Lld, Mold, Wild
+PROVIDES
+    name: ConfidentialAllocator
